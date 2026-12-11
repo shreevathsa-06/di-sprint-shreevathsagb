@@ -208,4 +208,7 @@ npm run build
 
 ## 14. AI Tools Used
 
-- Built and audited with AI engineering assistance (Google Antigravity) for architecture hardening, TypeScript implementation, PostgreSQL atomic RPC design, automated test coverage, and documentation.
+ChatGPT-Understand requirements, design actors, explain code and prepare for demo questions.
+Google-Gemini	Get another perspective on errors and possible improvements.
+GitHub-Copilot Generate code suggestions and complete repetitive code.
+Claude-Review larger code sections and suggest improvements.
