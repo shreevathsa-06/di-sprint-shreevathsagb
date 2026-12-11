@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: annapoorna-tiffin-centre
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ORDER_CUTOFF_HOUR
+        value: "10"
+      - key: ORDER_CUTOFF_MINUTE
+        value: "0"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
