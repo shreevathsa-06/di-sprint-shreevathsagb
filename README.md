@@ -212,3 +212,10 @@ ChatGPT-Understand requirements, design actors, explain code and prepare for dem
 Google-Gemini	Get another perspective on errors and possible improvements.
 GitHub-Copilot Generate code suggestions and complete repetitive code.
 Claude-Review larger code sections and suggest improvements.
+
+
+## 15. Admin pannel login
+ User name: Admin
+ Password: Admin@123
+ 
+
