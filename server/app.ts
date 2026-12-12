@@ -94,7 +94,7 @@ export function createApp(options: CreateAppOptions = {}) {
   const demoActionsEnabled = !isProd || (adminEnabledInProd && adminApiKey.length > 0);
 
   // Bootstrap initial admin from environment variables if configured (never hardcoded)
-  void authService.ensureBootstrapAdminFromEnv().catch((err) => {
+  const bootstrapPromise = authService.ensureBootstrapAdminFromEnv().catch((err) => {
     console.error('[Bootstrap Admin Error]', err instanceof Error ? err.message : err);
   });
 
@@ -268,6 +268,7 @@ export function createApp(options: CreateAppOptions = {}) {
 
   app.post('/api/auth/login', async (req: Request, res: Response, next: NextFunction) => {
     try {
+      await bootstrapPromise;
       const username = typeof req.body?.username === 'string' ? req.body.username : '';
       const password = typeof req.body?.password === 'string' ? req.body.password : '';
       const clientIp = req.ip ?? 'unknown';

@@ -59,8 +59,9 @@ function authHeaders(token?: string): Record<string, string> {
 
 export async function fetchServerHealth(): Promise<ServerClockInfo> {
   const res = await fetch('/api/health');
-  if (!res.ok) throw new Error('Failed to fetch server clock');
-  return parseJson<ServerClockInfo>(res);
+  const data = await parseJson<ServerClockInfo & { error?: string }>(res);
+  if (!res.ok) throw new Error(data.error ?? `Failed to fetch server clock (${res.status})`);
+  return data;
 }
 
 export async function fetchMenu(orderDate: string): Promise<MenuItem[]> {
